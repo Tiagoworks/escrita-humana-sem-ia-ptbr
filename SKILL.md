@@ -1,6 +1,6 @@
 ---
 name: escrita-humana-sem-ia-ptbr
-description: "Skill Escrita Humana sem IA PT-BR: escreve, revisa e reescreve textos em português do Brasil com voz humana natural, zerando cara de IA, clichês e tom robótico em artigos, e-mails, roteiros, posts, relatórios e UI. Não use para copy de vendas (copy-de-vendas-e-conversao), prompts de IA nem código."
+description: "Skill Agent Escrita Humana sem IA PT-BR: escreve, revisa e reescreve textos em português do Brasil com voz humana natural, zerando cara de IA, clichês e tom robótico em artigos, e-mails, roteiros, posts, relatórios e UI. Otimizada para economia de janela de contexto (carregamento progressivo). Não use para copy de vendas (copy-de-vendas-e-conversao), prompts de IA nem código."
 license: MIT
 metadata:
   author: Tiagoworks
@@ -19,6 +19,17 @@ Combine duas defesas complementares para entregar prosa brasileira natural, conc
 ## Regra de ouro: isolamento de contexto
 
 Nunca abra `references/catalogo-auditoria.md` no contexto principal (papel de Escritor), porque citar dezenas de vícios contamina a janela de atenção por efeito associativo. Delegue a leitura do catálogo exclusivamente aos subagentes descartáveis do Time Red e traga ao fluxo principal apenas o texto aprovado limpo.
+
+## Execução agêntica adaptativa
+
+Antes de redigir ou revisar, avalie os 3 pontos de análise objetivos abaixo. **Regra de decisão:** se **1 ou mais** critérios forem verdadeiros, execute no **Modo em Etapas** (Time Red); só use **Modo Direto** se **TODOS** forem falsos.
+
+1. O texto tem mais de 100 palavras ou 2 ou mais parágrafos.
+2. Há pedido explícito de revisão, humanização ou auditoria anti-IA.
+3. É peça pública ou formal (artigo, e-mail completo, roteiro, post, relatório, documento ou textos de UI).
+
+- **Modo Direto (1 passada):** todos os critérios acima falsos (respostas curtas e triviais de 1 a 3 frases sem pedido de auditoria). Aplique direto os prompts-antídoto positivos sem disparar ciclos de subagentes.
+- **Modo em Etapas (gates `PASS`/`CORRIGIR`):** 1 ou mais critérios verdadeiros. Rode o protocolo autônomo do Time Red em etapas dinâmicas com gates binários (`PASS` = 0 condenações válidas / `CORRIGIR` = nova cirurgia positiva + nova rodada cega, até o teto de 5 ciclos). Aplique loop cirúrgico apenas nos trechos condenados (ou refaça a arquitetura do parágrafo pela trava anti-oscilação).
 
 ## Matriz de prompts-antídoto positivos (quebra na raiz)
 

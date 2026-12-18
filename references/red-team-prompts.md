@@ -1,5 +1,7 @@
 # Prompts do Time Red: ciclos autônomos até zero problemas em subagentes isolados
 
+**Quando usar:** ao disparar os subagentes cegos do Time Red (Advogado Red A, Advogado Red B e Defesa da Norma Culta/Cirurgião) em textos substanciais ou auditorias explícitas.
+
 Use os templates abaixo para disparar os subagentes do Time Red em cada Ciclo N. Todo ciclo dispara subagentes novos e cegos (sem histórico de ciclos anteriores) e encerra quando a rodada volta com **zero condenações válidas** (respeitando o teto rígido de 5 ciclos cegos).
 
 ## 1. Advogado Red A (Frente A: forma, ritmo, pontuação, calques e PT-BR)
